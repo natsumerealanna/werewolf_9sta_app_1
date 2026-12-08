@@ -1,0 +1,25 @@
+[project]
+name = "werewolf-9sta"
+version = "0.1.0"
+description = "Exact Bayesian probability engine for Werewolf Judgment 9-player standard village (9sta)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=3.1.2",
+    "streamlit>=1.68.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/werewolf_9sta", "src/werewolf_9sta_ui"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
